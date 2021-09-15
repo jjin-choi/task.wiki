@@ -9,9 +9,9 @@
  > setenv AIRFLOW_HOME "설정하고자 하는 디렉토리"
  > airflow db init
 
-※ kubernetes 지원되지 않아서 아래와 같은 warning 발생
-WARNI [unusual_prefix_c3f257d70d30b00c30acc2c8b59339df1fa66249_example_kubernetes_executor_config] Could not import DAGs in example_kubernetes_executor_config.py: No module named 'kubernetes'
-WARNI [unusual_prefix_c3f257d70d30b00c30acc2c8b59339df1fa66249_example_kubernetes_executor_config] Install kubernetes dependencies with: pip install apache-airflow['cncf.kubernetes']
+ + ※ kubernetes 지원되지 않아서 아래와 같은 warning 발생
+   - WARNI [unusual_prefix_c3f257d70d30b00c30acc2c8b59339df1fa66249_example_kubernetes_executor_config] Could not import DAGs in example_kubernetes_executor_config.py: No module named 'kubernetes'
+   - WARNI [unusual_prefix_c3f257d70d30b00c30acc2c8b59339df1fa66249_example_kubernetes_executor_config] Install kubernetes dependencies with: pip install apache-airflow['cncf.kubernetes']
  
  > cd "설정하고자 하는 디렉토리" 
  > airflow.cfg config 변경해주기 
