@@ -16,3 +16,17 @@
  > cd "설정하고자 하는 디렉토리" 
  > airflow.cfg config 변경해주기 
 
+### 변경해주고 다시 airflow db int 수행 시 발생하는 에러
+ + Fernet key
+   - airflow.exceptions.AirflowException: Can't decrypt encrypted password for login=airflow, FERNET_KEY configuration is missing
+
+```python
+formation.
+>>> from cryptography.fernet import Fernet
+>>> k=Fernet.generate_key()
+>>> print (k)
+b'_7tkXp3RWKKQ-5q2CXl9EH-AmcrtIj5TCuYFmfW7Xx8='
+```
+ 
+ + Invalid toekn
+   - cryptography.fernet.InvalidToken
