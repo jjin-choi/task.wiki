@@ -15,5 +15,6 @@ spark = SparkSession.builder.master('spark://pivy1207.seccae.com:7077')\
                         .getOrCreate()
 
 df = spark.read.text(['/user/antste/user/jjin.choi/python/lib/*']).select(input_file_name(), "value")
-df.select("*").show()
+df = df.withColumnRenamed('input_file_name()', 'filename')
+df.show()
 ```
