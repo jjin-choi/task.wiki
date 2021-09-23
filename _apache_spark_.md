@@ -18,3 +18,18 @@ df = spark.read.text(['/user/antste/user/jjin.choi/python/lib/*']).select(input_
 df = df.withColumnRenamed('input_file_name()', 'filename')
 df.show()
 ```
+
+### pyspark DataFrame 
+ - rename column 
+ - sql 을 사용하기 위해 temp table 로 등록
+
+```python
+# rename column
+df = df.withColumnRenamed('input_file_name()', 'filename')
+
+# register temp table
+df.registerTempTable("library")
+
+# sql example
+spark.sql("select value from library where input_file_name() like '%setter%'").collect()
+```
