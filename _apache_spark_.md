@@ -1,3 +1,7 @@
+### 유용한 페이지들
+ - https://sparkbyexamples.com/pyspark/pyspark-map-transformation/
+ - 
+
 ### Text File 읽기 
  - RDD vs Dataset ? 
    + https://eyeballs.tistory.com/163
