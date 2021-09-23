@@ -1,0 +1,18 @@
+### Text File 읽기 
+ - RDD vs Dataset ? 
+   + https://eyeballs.tistory.com/163
+ 
+ - 특정 path 의 파일 정보 읽어오는 방법
+
+```python
+# for pyspark
+from pyspark.sql import SQLContext, SparkSession
+
+# pyspark session 
+spark = SparkSession.builder.master('spark://pivy1207.seccae.com:7077')\
+                        .appName("log_parser")\
+                        .getOrCreate()
+
+df = spark.read.text(['/user/antste/user/jjin.choi/python/lib/*']).select(input_file_name(), "value")
+df.select("*").show()
+```
