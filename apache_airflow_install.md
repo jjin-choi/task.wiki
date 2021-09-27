@@ -14,12 +14,8 @@
    - WARNI [unusual_prefix_c3f257d70d30b00c30acc2c8b59339df1fa66249_example_kubernetes_executor_config] Install kubernetes dependencies with: pip install apache-airflow['cncf.kubernetes']
  
  > cd "설정하고자 하는 디렉토리" 
- > airflow.cfg config 변경해주기 
 
-```
-
-### install
- + airflow.cfg 변경하기 
+### airflow.cfg 변경하기 
 
 ```
 # [21.09.15] modified by jjin.choi
@@ -96,12 +92,11 @@ child_process_log_directory = /user/atlog/airflow/logs/scheduler
 # [21.09.15] modified by jjin.choi
 # catchup_by_default = True
 catchup_by_default = False 
-
-
-
 ```
 
-### 변경해주고 다시 airflow db int 수행 시 발생하는 에러
+### airflow db init 수행
+> airflow db init
+
  + Fernet key
    - airflow.exceptions.AirflowException: Can't decrypt encrypted password for login=airflow, FERNET_KEY configuration is missing
 
