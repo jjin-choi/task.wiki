@@ -21,6 +21,10 @@
 
 ```
 # [21.09.15] modified by jjin.choi
+#cluster_address = 127.0.0.1:8786
+cluster_address = 10.230.74.23:8786
+
+# [21.09.15] modified by jjin.choi
 # default_timezone = utc
 default_timezone = Asia/Seoul 
 
