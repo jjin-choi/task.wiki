@@ -34,3 +34,7 @@
 
 
 
+### Useful pages
+ + Airflow 기본 정보 (상시 업데이트) : https://yahwang.github.io/posts/airflow
+ + dag 실행시 arguments를 전달하여 실행하는 방법 : https://louisdev.tistory.com/28
+
