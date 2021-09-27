@@ -1,0 +1,121 @@
+### install
+ > https://pypi.org/project/apache-airflow 
+ > 위 페이지에서 tar 파일 다운로드 
+ > 압축 풀고 install 
+
+### requirements
+ > 필요한 module 이 없을 경우 아래와 같은 에러가 발생하므로 (httpx pypi 로 검색하여 install) 
+ ex) pkg_resources.DistributionNotFound: The 'httpx' distribution was not found and is required by apache-airflow
+ > setenv AIRFLOW_HOME "설정하고자 하는 디렉토리"
+ > airflow db init
+
+ + ※ kubernetes 지원되지 않아서 아래와 같은 warning 발생
+   - WARNI [unusual_prefix_c3f257d70d30b00c30acc2c8b59339df1fa66249_example_kubernetes_executor_config] Could not import DAGs in example_kubernetes_executor_config.py: No module named 'kubernetes'
+   - WARNI [unusual_prefix_c3f257d70d30b00c30acc2c8b59339df1fa66249_example_kubernetes_executor_config] Install kubernetes dependencies with: pip install apache-airflow['cncf.kubernetes']
+ 
+ > cd "설정하고자 하는 디렉토리" 
+ > airflow.cfg config 변경해주기 
+
+```
+
+### install
+ + airflow.cfg 변경하기 
+
+```
+# [21.09.15] modified by jjin.choi
+# default_timezone = utc
+default_timezone = Asia/Seoul 
+
+# [21.09.15] modified by jjin.choi
+# executor = SequentialExecutor
+executor = CeleryExecutor 
+
+# [21.09.15] modified by jjin.choi
+# sql_alchemy_conn = sqlite:////user/athome/utils/airflow/airflow.db
+sql_alchemy_conn = postgresql+psycopg2://airflow:at1234!@10.230.74.125:5432/airflow
+
+# [21.09.15] modified by jjin.choi
+# load_examples = True 
+load_examples = False 
+
+# [21.09.15] modified by jjin.choi
+# Path to the folder containing Airflow plugins
+plugins_folder = /user/athome/utils/airflow/plugins
+
+# [21.09.15] modified by jjin.choi
+base_log_folder = /user/atlog/airflow/logs
+
+# [21.09.15] modified by jjin.choi
+# full path of dag_processor_manager logfile
+dag_processor_manager_log_location = /user/athome/utils/airflow/logs/dag_processor_manager/dag_processor_manager.log
+
+# [21.09.15] modified by jjin.choi
+#base_url = localhost:8080
+base_url = http://10.230.74.24:5432
+
+# [21.09.15] modified by jjin.choi
+# default_ui_timezone = UTC
+default_ui_timezone = KST 
+
+# The ip specified when starting the web server
+
+# [21.09.15] modified by jjin.choi
+#web_server_host = 0.0.0.0
+web_server_host = 10.230.74.24
+
+# The port on which to run the web server
+
+# [21.09.15] modified by jjin.choi
+#web_server_port = 5432
+web_server_port = 5432
+
+
+# [21.09.15] modified by jjin.choi
+# worker_refresh_interval = 6000
+worker_refresh_interval = 30
+
+
+# Log files for the gunicorn webserver. '-' means log to stderr.
+
+# [21.09.15] modified by jjin.choi
+access_logfile = /user/atlog/airflow/logs/gunicorn.log 
+
+# Log files for the gunicorn webserver. '-' means log to stderr.
+
+# [21.09.15] modified by jjin.choi
+error_logfile = /user/atlog/airflow/logs/gunicorn.err 
+
+# [21.09.15] modified by jjin.choi
+# result_backend = db+postgresql://postgres:airflow@postgres/airflow
+result_backend = db+postgresql://airflow:at1234!@10.230.74.125:5432/airflow
+
+# [21.09.15] modified by jjin.choi
+# child_process_log_directory = /user/athome/utils/airflow/logs/scheduler
+child_process_log_directory = /user/atlog/airflow/logs/scheduler 
+
+# [21.09.15] modified by jjin.choi
+# catchup_by_default = True
+catchup_by_default = False 
+
+
+
+```
+
+### 변경해주고 다시 airflow db int 수행 시 발생하는 에러
+ + Fernet key
+   - airflow.exceptions.AirflowException: Can't decrypt encrypted password for login=airflow, FERNET_KEY configuration is missing
+
+```python
+formation.
+>>> from cryptography.fernet import Fernet
+>>> k=Fernet.generate_key()
+>>> print (k)
+b'_7tkXp3RWKKQ-5q2CXl9EH-AmcrtIj5TCuYFmfW7Xx8='
+```
+ 
+ + Invalid toekn
+   - cryptography.fernet.InvalidToken
+
+
+### Webserver 
+ + airflow webserver & 
