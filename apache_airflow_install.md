@@ -115,7 +115,7 @@ b'_7tkXp3RWKKQ-5q2CXl9EH-AmcrtIj5TCuYFmfW7Xx8='
 
 
 ### Webserver 
- + airflow webserver & 
+ + airflow webserver -D (for Daemonize instead of running in the foreground) & 
  + firefox {host}:{port} 
 
 ### Scheduler
