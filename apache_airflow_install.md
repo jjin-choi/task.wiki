@@ -119,12 +119,13 @@ b'_7tkXp3RWKKQ-5q2CXl9EH-AmcrtIj5TCuYFmfW7Xx8='
 
 
 ### Webserver 
- + airflow webserver -D (for Daemonize instead of running in the foreground) & 
+> airflow webserver -D (for Daemonize instead of running in the foreground) & 
  + firefox {host}:{port} 
 
 ### Scheduler
+> airflow scheduler -D
  + webserver 가 띄워지고 나면 scheduler 를 수행하기 전에는 아래와 같이 warning 발생한다. 
    - The scheduler does not appear to be running. The DAGs list may not update, and new tasks will not be scheduled.
 
- + 
+
 
