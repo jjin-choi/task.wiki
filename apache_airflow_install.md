@@ -126,8 +126,11 @@ b'_7tkXp3RWKKQ-5q2CXl9EH-AmcrtIj5TCuYFmfW7Xx8='
 > airflow scheduler -D
  + webserver 가 띄워지고 나면 scheduler 를 수행하기 전에는 아래와 같이 warning 발생한다. 
    - The scheduler does not appear to be running. The DAGs list may not update, and new tasks will not be scheduled.
+ + https://github.com/puckel/docker-airflow/commit/d4636f9fde903dbd706fef98592bfb17ad8f9a7f
+   - I've fixed the problem in branch v1.8.0 (commit d4636f9). 
+   - Airflow try to fetch logs on port tcp/8793 which is created by airflow worker. 
+   - If using LocalExecutor, the sheduler and the webserver must be on the same host.
 
 ### Config
  + https://airflow.apache.org/docs/apache-airflow/1.10.14/configurations-ref.html#run-duration
-
 
