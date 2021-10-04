@@ -1,5 +1,7 @@
 ### concatenate nested list
 
+ - using itertools module
+
 ```python
 def concat_to_list(data):
     """
@@ -12,4 +14,10 @@ def concat_to_list(data):
     """
     from itertools import chain
     return list(chain.from_iterable(data))
+```
+
+ - using numpy module
+
+```python
+list(np.concatenate(df[column].map(lambda x: list(x.keys())).values).flat)
 ```
