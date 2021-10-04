@@ -17,6 +17,7 @@ def concat_to_list(data):
 ```
 
  - using numpy module
+   + when df[column] has a dictionary 
 
 ```python
 list(np.concatenate(df[column].map(lambda x: list(x.keys())).values).flat)
