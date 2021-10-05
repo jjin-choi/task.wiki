@@ -18,3 +18,25 @@ percentage against each function point of test cases, according to the requireme
  - cons: do not work well for the new ones. 
 
 > prioritization. In our technique, we first make clusters according to user/customer’s priority, and then later on calculate and classify on the base of cost and time percentage. This approach affectively split the huge number of test cases to a suitable priority cluster.
+
+> TABLE I. COMPARISON OF PROPOSED TECHNIQUE WITH PREVIOUS STUDIES
+ - technique used in our paper
+   + Framework for classification (clustering) of data mining techniques used for Test case prioritization. 
+   + K-means clustering
+   + Text mining
+   + (TODO) Apriori algorithm, Association rule algorithm
+   + (TODO) DBSCAN clustering
+   + (TODO) History Based Evaluation 
+
+### Proposed methodology
+ - Data gathering
+   + Assign complexity: Complexity of function points in a system determines, the more number of functionality a system has, the more complex the system is. (Complex, Medium and Simple)
+
+
+## § A Test Case Prioritization Approach Based on Software Component Metrics
+### Abstract
+> Our proposal has three steps: i) infer code components’ criticality values using a fuzzy inference system; ii) calculate test cases’ criticality; iii) prioritize the test cases using ant colony optimization. 
+
+### Introduction 
+> The approach obtains a subset of test cases from a software system’s original test suite. To do so, it complies with an imposed time constraint related to the time to execute the test cases and maximizes the total criticality of the selected test cases. Although the approach has shown reasonable results, it has limitations; the use of a selection technique can decrease the potential of fault detection of a test suite
+ - limitation: selection technique 
