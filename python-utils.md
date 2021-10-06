@@ -26,5 +26,7 @@ list(np.concatenate(df[column].map(lambda x: list(x.keys())).values).flat)
 ### get distinct values and count on pandas
 
 ```python
-df['species'].value_counts()
+
+# 각 value 의 count 를 dictionary 로 
+df['species'].value_counts().to_dict()
 ```
