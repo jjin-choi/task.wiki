@@ -183,3 +183,17 @@ for ax, algorithm in zip(axes[1:], algorithms):
                s=60, edgecolors='black')
     ax.set_title("{} : {:.2f}".format(algorithm.__class__.__name__, silhouette_score(X_scaled, clusters)))
 ```
+
+## pandas
+### dataframe 과 series 합칠 때 
+#### 위/ 아래로 합칠 경우 
+
+```python
+df.append(Series, ignore_index=True)
+```
+
+#### 좌/우로 합칠 경우
+
+```python
+pd.concat([df_1, Series_1], axis=1, ignore_index=True)
+```
