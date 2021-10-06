@@ -40,3 +40,17 @@ percentage against each function point of test cases, according to the requireme
 ### Introduction 
 > The approach obtains a subset of test cases from a software system’s original test suite. To do so, it complies with an imposed time constraint related to the time to execute the test cases and maximizes the total criticality of the selected test cases. Although the approach has shown reasonable results, it has limitations; the use of a selection technique can decrease the potential of fault detection of a test suite
  - limitation: selection technique 
+
+
+## $ Out paper
+ - KMeans clusters (TWS)
+   + components: 673 개 
+   + clusters: 13개 
+   + KMeans.cluster_centers_: nested 배열. 총 cluster 개수만큼 존재. 각 cluster_centers_ 는 components 차원으로 존재. 
+   + 즉, KMeans.cluster_centers_ shape 는 (13, 673)
+
+```
+k_means = KMeans(n_clusters=k, random_state=42).fit(X)
+k_means.cluster_centers_.shape
+# return (13, 673)
+```
