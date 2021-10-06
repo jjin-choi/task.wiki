@@ -22,3 +22,9 @@ def concat_to_list(data):
 ```python
 list(np.concatenate(df[column].map(lambda x: list(x.keys())).values).flat)
 ```
+
+### get distinct values and count on pandas
+
+```python
+df['species'].value_counts()
+```
