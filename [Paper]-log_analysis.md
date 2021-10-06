@@ -54,3 +54,37 @@ k_means = KMeans(n_clusters=k, random_state=42).fit(X)
 k_means.cluster_centers_.shape
 # return (13, 673)
 ```
+
+ - distance of KMeans clustering
+
+```python
+# Step 5.1.2 - Get distance to cluster center
+
+def dist_KMeans(X, k, idx=0):
+    """
+    
+    Args:
+        - X (matrix) : data. must have testname column.
+        - k (int) : the number of clusters.
+        - idx (int) : column index.
+        
+    Return:
+        - X_ (matrix) : testname, distance, and label.
+    """
+
+    from sklearn.cluster import KMeans
+    
+    X_ = pd.DataFrame(X['testname'])
+    
+    # KMeans clustering 
+    kmeans = KMeans(n_clusters=k, random_state=42).fit(X.iloc[:, idx:])
+    
+    # get label for testname
+    X_['y'] = kmeans.fit_predict(X.iloc[:, idx:])
+    X_dist = kmeans.transform(X.iloc[:, idx:])
+    
+    # get distance from centroid of cluster 
+    X_['dist'] = [ X_dist[i][X_['y'].iloc[i]] for i in range(0, X_dist.shape[0])]
+    
+    return X_
+```
