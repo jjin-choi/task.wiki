@@ -49,7 +49,7 @@ percentage against each function point of test cases, according to the requireme
    + KMeans.cluster_centers_: nested 배열. 총 cluster 개수만큼 존재. 각 cluster_centers_ 는 components 차원으로 존재. 
    + 즉, KMeans.cluster_centers_ shape 는 (13, 673)
 
-```
+```python
 k_means = KMeans(n_clusters=k, random_state=42).fit(X)
 k_means.cluster_centers_.shape
 # return (13, 673)
