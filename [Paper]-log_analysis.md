@@ -88,3 +88,8 @@ def dist_KMeans(X, k, idx=0):
     
     return X_
 ```
+
+### DBSCAN
+- How to determine epsilon and minpts parameters of dbscan
+   + http://www.sefidian.com/2020/12/18/how-to-determine-epsilon-and-minpts-parameters-of-dbscan-clustering/
+   + (paper) chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/viewer.html?pdfurl=https%3A%2F%2Fiopscience.iop.org%2Farticle%2F10.1088%2F1755-1315%2F31%2F1%2F012012%2Fpdf
