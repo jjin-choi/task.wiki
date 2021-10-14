@@ -91,5 +91,6 @@ def dist_KMeans(X, k, idx=0):
 
 ### DBSCAN
 - How to determine epsilon and minpts parameters of dbscan
+   + MinPts : 2 dimensions 이상이면 minPts = 2 * dimension 하는 편이 좋다. 
    + http://www.sefidian.com/2020/12/18/how-to-determine-epsilon-and-minpts-parameters-of-dbscan-clustering/
    + (paper) chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/viewer.html?pdfurl=https%3A%2F%2Fiopscience.iop.org%2Farticle%2F10.1088%2F1755-1315%2F31%2F1%2F012012%2Fpdf
