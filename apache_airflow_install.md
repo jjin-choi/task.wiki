@@ -169,16 +169,31 @@ setenv PATH $RABBITMQ_HOME/sbin:$ERL_HOME/bin:$PATH
  
 /> source env.csh
 ```
-
-   + https://velog.io/@dashh/Rabbitmq-unable-to-perform-an-operation-on-node
+   + https://docs.celeryproject.org/en/stable/getting-started/backends-and-brokers/rabbitmq.html#setting-up-rabbitmq
 
 ```linux
+
+# server 먼저 띄우고 설정하기
 rabbitmq-server &
 rabbitmqctl add_user airflow airflow
-(add_user [USER_NAME] [PASSWORD])
+# (add_user [USER_NAME] [PASSWORD])
+# Adding user "airflow" ...
+
+rabbitmqctl change_password airflow at1234!
+# Changing password for user "airflow" ...
+
+rabbitmqctl add_vhost airflow
+# Adding vhost "airflow" ...
+
+rabbitmqctl set_user_tags airflow airflow_athome
+# Setting tags for user "airflow" to [airflow_athome] ...
+
+rabbitmqctl set_permissions -p airflow airflow ".*" ".*" ".*"
+# Setting permissions for user "airflow" in vhost "airflow" ...
+
+
 
 ### airflow.cfg file 
 
 broker_url = pyamqp://airflow:airflow@vwpl316ev01:5672/
 ```
-
