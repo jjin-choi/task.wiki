@@ -157,3 +157,19 @@ flower-0.9.7-py3.6.egg
  'celery.map',
  'celery.starmap']
 ```
+
+
+### broker
+ - rabbitmq 설치 및 env 파일 생성
+
+```shell
+setenv AIRFLOW_HOME     /user/athome/utils/airflow
+setenv RABBITMQ_HOME    /user/athome/utils/rabbitmq
+setenv PATH $RABBITMQ_HOME/sbin:$ERL_HOME/bin:$PATH
+ 
+/> source env.csh
+```
+
+   + https://velog.io/@dashh/Rabbitmq-unable-to-perform-an-operation-on-node
+
+
