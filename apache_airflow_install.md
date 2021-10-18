@@ -204,8 +204,10 @@ broker_url = pyamqp://airflow:airflow@vwpl316ev01:5672/
 
 ### worker
 
+
 ```shell
-airflow celery worker
+/>  airflow celery worker
+
  * Serving Flask app "airflow.utils.serve_logs" (lazy loading)
  * Environment: production
    WARNING: This is a development server. Do not use it in a production deployment.
