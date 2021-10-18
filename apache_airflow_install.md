@@ -136,3 +136,24 @@ b'_7tkXp3RWKKQ-5q2CXl9EH-AmcrtIj5TCuYFmfW7Xx8='
 
 ### Worker
  + Celery, Flower : https://insaid.medium.com/set-up-celery-flower-and-rabbitmq-for-airflow-1ed552fe131f
+ 
+
+```shell
+### version info
+celery-4.4.7-py3.6.egg
+flower-0.9.7-py3.6.egg
+
+(airflow) jjin.choi:jjin.choi@vwpl316ev01:/user/athome/utils/airflow> airflow celery flower                                                         [2021-10-18 09:21:08,955] {command.py:137} INFO - Visit me at http://0.0.0.0:5555
+[2021-10-18 09:21:08,977] {command.py:142} INFO - Broker: amqp://airflow:**@10.230.74.23:5672//
+[2021-10-18 09:21:08,980] {command.py:145} INFO - Registered tasks: 
+['airflow.executors.celery_executor.execute_command',
+ 'celery.accumulate',
+ 'celery.backend_cleanup',
+ 'celery.chain',
+ 'celery.chord',
+ 'celery.chord_unlock',
+ 'celery.chunks',
+ 'celery.group',
+ 'celery.map',
+ 'celery.starmap']
+```
