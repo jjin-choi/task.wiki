@@ -172,4 +172,13 @@ setenv PATH $RABBITMQ_HOME/sbin:$ERL_HOME/bin:$PATH
 
    + https://velog.io/@dashh/Rabbitmq-unable-to-perform-an-operation-on-node
 
+```linux
+rabbitmq-server &
+rabbitmqctl add_user airflow airflow
+(add_user [USER_NAME] [PASSWORD])
+
+### airflow.cfg file 
+
+broker_url = pyamqp://airflow:airflow@vwpl316ev01:5672/
+```
 
