@@ -121,6 +121,11 @@ b'_7tkXp3RWKKQ-5q2CXl9EH-AmcrtIj5TCuYFmfW7Xx8='
 ### Webserver 
 > airflow webserver -D (for Daemonize instead of running in the foreground) & 
  + firefox {host}:{port} 
+   - -D option for daemonize instead of running in the foreground
+   - log path: /user/athome/utils/airflow 
+   - airflow-webserver.pid : 현재 수행중인 airflow webserver daemon process id
+   - airflow-webserver.log : 현재 수행중인 airflow webserver daemon log file
+
 
 ### Scheduler
 > airflow scheduler -D
@@ -134,7 +139,7 @@ b'_7tkXp3RWKKQ-5q2CXl9EH-AmcrtIj5TCuYFmfW7Xx8='
 ### Config
  + https://airflow.apache.org/docs/apache-airflow/1.10.14/configurations-ref.html#run-duration
 
-### Worker
+### Worker monitoring 
  + Celery, Flower : https://insaid.medium.com/set-up-celery-flower-and-rabbitmq-for-airflow-1ed552fe131f
  
 
@@ -193,7 +198,42 @@ rabbitmqctl set_permissions -p airflow airflow ".*" ".*" ".*"
 
 
 
-### airflow.cfg file 
-
+# airflow.cfg file 
 broker_url = pyamqp://airflow:airflow@vwpl316ev01:5672/
+```
+
+### worker
+
+```shell
+airflow celery worker
+ * Serving Flask app "airflow.utils.serve_logs" (lazy loading)
+ * Environment: production
+   WARNING: This is a development server. Do not use it in a production deployment.
+   Use a production WSGI server instead.
+ * Debug mode: off
+[2021-10-18 15:25:08,501] {_internal.py:113} INFO -  * Running on http://0.0.0.0:8789/ (Press CTRL+C to quit)
+ 
+ -------------- celery@pivy1208 v4.4.7 (cliffs)
+--- ***** ----- 
+-- ******* ---- Linux-3.10.0-514.26.2.el7.x86_64-x86_64-with-redhat-7.3-Maipo 2021-10-18 15:25:08
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         airflow.executors.celery_executor:0x7f756364fe50
+- ** ---------- .> transport:   amqp://airflow:**@vwpl316ev01:5672/airflow
+- ** ---------- .> results:     postgresql://airflow:**@10.230.74.125:5432/airflow
+- *** --- * --- .> concurrency: 16 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> default          exchange=default(direct) key=default
+                
+
+[tasks]
+  . airflow.executors.celery_executor.execute_command
+
+[2021-10-18 15:25:10,080: INFO/MainProcess] Connected to amqp://airflow:**@vwpl316ev01:5672/airflow
+[2021-10-18 15:25:10,088: INFO/MainProcess] mingle: searching for neighbors
+[2021-10-18 15:25:11,112: INFO/MainProcess] mingle: all alone
+[2021-10-18 15:25:11,137: INFO/MainProcess] celery@pivy1208 ready.
+
 ```
