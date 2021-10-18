@@ -134,3 +134,5 @@ b'_7tkXp3RWKKQ-5q2CXl9EH-AmcrtIj5TCuYFmfW7Xx8='
 ### Config
  + https://airflow.apache.org/docs/apache-airflow/1.10.14/configurations-ref.html#run-duration
 
+### Worker
+ + Celery, Flower : https://insaid.medium.com/set-up-celery-flower-and-rabbitmq-for-airflow-1ed552fe131f
