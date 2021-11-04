@@ -38,3 +38,6 @@
  + Airflow 기본 정보 (상시 업데이트) : https://yahwang.github.io/posts/airflow
  + dag 실행시 arguments를 전달하여 실행하는 방법 : https://louisdev.tistory.com/28
 
+
+### DAGs
+ + DAGs/task 수행 기록에서 검은 보더로 표현된 것은 스케줄링 된 작업. 일반 표시는 매뉴얼 트리거 작업. 
