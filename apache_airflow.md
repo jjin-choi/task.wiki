@@ -86,5 +86,17 @@ with DAG(
     pulled = PythonOperator(task_id='pulled', 
                           python_callable=pull_by_xcom) 
 ```
- + 
- + 
+
+### Variable 사용법
+
+```python
+def parse_var(**kwargs):
+    print ('TEST1 :', type(Variable.get('IPR_P4')))
+    # <class 'str'>
+
+    print ('TEST2 : ', type(Variable.get('IPR_P4', deserialize_json=True)))
+    # <class 'dict'>
+    return Variable.get('IPR_P4')
+
+```
+ 
