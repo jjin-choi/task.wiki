@@ -41,3 +41,50 @@
 
 ### DAGs
  + DAGs/task 수행 기록에서 검은 보더로 표현된 것은 스케줄링 된 작업. 일반 표시는 매뉴얼 트리거 작업. 
+
+
+### Xcoms 사용법
+
+```python
+
+def push_by_xcom(**xcom):
+    # xcom keys : task_instance or ti
+
+    xcom['task_instance'].xcom_push(key='PUSHTEST', value='Hello world') 
+    return 'My name is Jin'
+
+
+def pull_by_xcom(**xcom):
+
+    value = xcom['task_instance'].xcom_pull(task_ids='pushed')
+    value2 = xcom['task_instance'].xcom_pull(key='PUSHTEST')
+
+    print ('TEST1: ', value) #My name is Jin
+    print ('TEST2: ', value2) #Hello world
+
+
+with DAG(
+    'Clustering',
+    default_args=default_args,
+    description='Clustering Testcases',
+    schedule_interval=timedelta(days=1),
+    start_date=days_ago(2),
+    tags=['cluster', 'tcp', 'etl'],
+) as dag:
+    
+    t0 = PythonOperator(task_id='config_test', 
+                        python_callable=parse_job_args_fn, 
+                        provide_context=True,
+                        dag=dag)
+
+    t1 = BashOperator(task_id='collect_log_files', 
+                        bash_command='sleep 1')
+
+    pushed = PythonOperator(task_id='pushed', 
+                            python_callable=push_by_xcom) 
+
+    pulled = PythonOperator(task_id='pulled', 
+                          python_callable=pull_by_xcom) 
+```
+ + 
+ + 
