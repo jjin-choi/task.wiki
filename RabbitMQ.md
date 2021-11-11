@@ -22,3 +22,61 @@
  - 메시지를 수신하는 주체. Queue 에 직접 접근해서 메시지를 가져옴.
  - <img src="https://blog.dudaji.com/assets/rabbitmq/MessageFlow.png" width="500">
  - Reference: https://blog.dudaji.com/general/2020/05/25/rabbitmq.html
+
+### Command 
+
+/> source /user/athome/env.csh
+
+```sh
+setenv RABBITMQ_HOME    /user/athome/utils/rabbitmq
+setenv ERL_HOME         /user/athome/utils/otp_src_23.1
+setenv PATH $RABBITMQ_HOME/sbin:$ERL_HOME/bin:$PATH
+```
+
+```sh
+/> rabbit-server
+
+  ##  ##      RabbitMQ 3.8.9
+  ##  ##   
+  ##########  Copyright (c) 2007-2020 VMware, Inc. or its affiliates. 
+  ######  ## 
+  ##########  Licensed under the MPL 2.0. Website: https://rabbitmq.com
+
+  Doc guides: https://rabbitmq.com/documentation.html  
+  Support:    https://rabbitmq.com/contact.html  
+  Tutorials:  https://rabbitmq.com/getstarted.html 
+  Monitoring: https://rabbitmq.com/monitoring.html
+
+
+  Logs: /user/athome/utils/rabbitmq/var/log/rabbitmq/rabbit@vwpl316ev01.log   
+        /user/athome/utils/rabbitmq/var/log/rabbitmq/rabbit@vwpl316ev01_upgrade.log
+
+  
+  Config file(s): (none)
+  Starting broker... completed with 3 plugins.
+
+ 
+/> rabbitmqctl add_user airflow airflow
+# (add_user [USER_NAME] [PASSWORD])
+# Adding user "airflow" ...
+
+
+/> rabbitmqctl change_password airflow at1234!
+# Changing password for user "airflow" ...
+
+ 
+/> rabbitmqctl add_vhost airflow
+# Adding vhost "airflow" ...
+
+ 
+/> rabbitmqctl set_user_tags airflow airflow_athome
+# Setting tags for user "airflow" to [airflow_athome] ...
+
+ 
+/> rabbitmqctl set_permissions -p airflow airflow ".*" ".*" ".*"
+# Setting permissions for user "airflow" in vhost "airflow" ...
+ 
+
+/> rabbitmqctl set_user_tags airflow administrator 
+# Setting tags for user "airflow" to [administrator] ...
+```
