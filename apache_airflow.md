@@ -119,3 +119,5 @@ def parse_var(**kwargs):
 
 ```
  
+### parameter 튜닝
+ - https://jybaek.tistory.com/923
