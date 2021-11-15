@@ -239,8 +239,14 @@ broker_url = pyamqp://airflow:airflow@vwpl316ev01:5672/
 [2021-10-18 15:25:11,137: INFO/MainProcess] celery@pivy1208 ready.
 
 ```
+ - 또 다른 worker 을 띄우고 싶다면, pid 파일을 따로 만들어 줄 수 있음. 
+ - 또한 (rabbitmq 기준) queue 를 할당해줄 때에는 아래와 같이 수행하면 됨. 
 
+```shell
+/> airflow celery worker -q ipr_regression=quorum --pid=/user/atlog/airflow/workers/airflow-worker-ipslr-pivy1207.pid &
+```
 
+ 
 ### Final config file 
 
 ```
