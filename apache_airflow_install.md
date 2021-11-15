@@ -193,6 +193,9 @@ rabbitmqctl add_vhost airflow
 rabbitmqctl set_user_tags airflow airflow_athome
 # Setting tags for user "airflow" to [airflow_athome] ...
 
+rabbitmqctl set_user_tags airflow administrator
+# Setting tags for user "airflow" to [administrator] ...
+
 rabbitmqctl set_permissions -p airflow airflow ".*" ".*" ".*"
 # Setting permissions for user "airflow" in vhost "airflow" ...
 
