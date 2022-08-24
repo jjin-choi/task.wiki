@@ -1,9 +1,10 @@
 # Oracle
 ### User 계정 생성
  - reference : https://ajdahrdl.tistory.com/2
- - 시스템 계정으로 로그인 
 
 ```
+// login system account
+
 // create user account 
 create user ATDVA identified by "deadbeef1!"
 default tablespace users
