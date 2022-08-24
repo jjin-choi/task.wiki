@@ -14,3 +14,73 @@ temporary tablespace temp;
 grant connect, resource, dba to ATDVA;
 ```
 
+# Database
+### 제약 조건
+ - 테이블 단위에서 데이터의 무결성 보장하는 규칙
+ - 데이터, 테이블 수정 작업의 경우 잘못된 트랜젝션 수행을 방지
+ - 테이블 간 제약 조건이 있어서 종속성이 있는 경우 테이블 삭제 방지
+
+### Primary Key (PK) 기본키 
+ - 각각을 고유하게 구별할 수 있으며 최대한 변하지 않는 데이터
+ - 또한 비어있어도 안되고 (NOT NULL) 중복되어서도 안된다 (Unique) 
+ - 테이블 생성 시 단 한개의 PK 설정
+ - 고유 index 자동 생성
+
+```
+// create Primary Key - table level 정의 
+CREATE TABLE 테이블명 ( 
+   ... 
+    CONSTRAINT 제약 조건 PRIMARY KEY (컬럼) 
+);
+
+// create Primary Key - column level 정의
+CREATE TABLE 테이블명 ( 
+   컬럼 데이터타입 CONSTRAINT 제약 조건 PRIMARY KEY, 
+   ... 
+);
+```
+
+### Foreign Key (FK) 외래키 
+ - 참조하는 테이블과 참조하는 관계를 나타낸다. 
+ - 외부 식별자키로 테이블 간 관계를 의미
+   + FK 선언한 테이블이 하위 테이블
+   + 참조하는 테이블이 부모 (상위) 테이블
+   + 참조가 되면 해당 상위 테이블과 데이터 삭제나 변경이 불가 
+ - 두 테이블 간 종속이 필요한 관계이며 그 접점이 되는 컬럼을 FK 로 지정하여 서로 참조. 
+ - 테이블 간 잘못된 매핑을 방지 
+   + [ON_DELETE CASCADE]: 참조되는 상위 테이블 행에 대한 DELETE 허용 (상위, 하위 같이 삭제) 
+   + 참조하는 컬럼 데이터타입 일치
+   + 참조되는 컬럼은 PK, UK 만 가능 
+
+```
+// create Foreign Key - table level 정의
+ CREATE TABLE 테이블명 ( 
+   ...
+   CONSTRAINT 제약 조건 FOREIGN KEY (컬럼) 
+   REFERENCE 참조테이블 (참조컬럼) [ON DELETE CASCADE]
+);
+
+// create Foreign Key - column level 정의
+ CREATE TABLE 테이블명 ( 
+   ...
+   컬럼명 데이터타입 CONSTRAINT 제약 조건 FOREIGN KEY
+   REFERENCE 참조테이블 (참조컬럼) [ON DELETE CASCADE]
+);
+```
+
+### Unique Key (UK) 고유키
+ - 중복된 값을 허용하지 않지만 여러 개 NULL 값은 허용
+
+```
+// create Foreign Key - table level 정의
+CREATE TABLE 테이블명 (
+   ...
+   CONSTRAINT 제약 조건 UNIQUE (컬럼)
+);
+
+// create Foreign Key - column level 정의
+CREATE TABLE 테이블명 (
+   컬럼 데이터타입 CONSTRAINT 제약 조건 UNIQUE, 
+   ...
+);
+```
