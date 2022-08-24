@@ -83,6 +83,7 @@ CREATE TABLE 테이블명 (
    컬럼 데이터타입 CONSTRAINT 제약 조건 UNIQUE, 
    ...
 );
+```
 
 ### Example 
 
@@ -110,5 +111,4 @@ COMMENT ON COLUMN ipr_label.ip IS 'IPR ip name';
 COMMENT ON COLUMN ipr_label.create_time IS 'IPR label create time';
 
 COMMIT;
-```
 ```
