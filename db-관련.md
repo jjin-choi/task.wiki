@@ -83,4 +83,32 @@ CREATE TABLE 테이블명 (
    컬럼 데이터타입 CONSTRAINT 제약 조건 UNIQUE, 
    ...
 );
+
+### Example 
+
+```
+CREATE TABLE ipr_label
+(   
+    id          NUMBER(4),
+    project_id  NUMBER(10), 
+    evt         NUMBER(7, 3),
+    ip          VARCHAR2(400),
+    create_time DATE,
+    -- PRIMARY KEY 
+    CONSTRAINT id_pk PRIMARY KEY (id),
+    -- FOREIGN KEY 
+    CONSTRAINT project_id_fk FOREIGN KEY (project_id) 
+    REFERENCES ANTSDB.ANTS13_PROJECT_INFO (id) ON DELETE CASCADE
+);
+
+COMMENT ON TABLE ipr_label IS 'IP Regression label';
+
+COMMENT ON COLUMN ipr_label.id IS 'IPR label ID';
+COMMENT ON COLUMN ipr_label.project_id IS 'IPR project ID (Foreign Key Reference : ANTSDB.ANTS13_PROJECT_INFO)';
+COMMENT ON COLUMN ipr_label.evt IS 'IPR evt';
+COMMENT ON COLUMN ipr_label.ip IS 'IPR ip name';
+COMMENT ON COLUMN ipr_label.create_time IS 'IPR label create time';
+
+COMMIT;
+```
 ```
