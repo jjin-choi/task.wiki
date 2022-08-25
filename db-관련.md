@@ -112,3 +112,12 @@ COMMENT ON COLUMN ipr_label.create_time IS 'IPR label create time';
 
 COMMIT;
 ```
+
+### Sequence 
+ - Sequence 생성해서 Table 에 입력하기
+```
+CREATE SEQUENCE dva_user_seq START WITH 1 INCREMENT BY 1; commit;
+
+INSERT INTO atdva.dva_user (id, knox_id) 
+SELECT dva_user_seq.NEXTVAL, knox_id FROM (SELECT DISTINCT knox_id FROM antsdb.ants13_dv_lr_report WHERE knox_id IS NOT NULL);
+```
