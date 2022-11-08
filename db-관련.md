@@ -121,3 +121,35 @@ CREATE SEQUENCE dva_user_seq START WITH 1 INCREMENT BY 1; commit;
 INSERT INTO atdva.dva_user (id, knox_id) 
 SELECT dva_user_seq.NEXTVAL, knox_id FROM (SELECT DISTINCT knox_id FROM antsdb.ants13_dv_lr_report WHERE knox_id IS NOT NULL);
 ```
+
+
+
+
+
+안녕하세요, 정민님
+
+유선상 말씀드린 것처럼 id 에 대한 것은 외부에서 작업해줄 필요없이 table 에서 알아서 auto increment 로 처리하면 말씀하신 문제는 없을 듯 합니다.
+
+ 
+
+예제는 아래와 같습니다
+
+ 
+
+CREATE OR REPLACE TRIGGER TRG_DVUR_JOB_ID_INC
+
+BEFORE INSERT ON DVUR_JOB
+
+FOR EACH ROW
+
+BEGIN
+
+SELECT SEQ_DVUR_JOB.NEXTVAL INTO :NEW.ID FROM DUAL;
+
+END;
+
+/
+
+ 
+
+감사합니다.
